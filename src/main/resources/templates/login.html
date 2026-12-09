@@ -1,0 +1,326 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Login - English Academy</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            background-image: url('/images/academy-background.jpeg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+
+            padding: 35px 16.5%;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+
+            background: linear-gradient(
+                    90deg,
+                    rgba(4, 25, 48, 0.12),
+                    rgba(4, 25, 48, 0.30)
+            );
+
+            z-index: 0;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 490px;
+
+            background: rgba(255, 255, 255, 0.96);
+
+            padding: 55px 48px;
+            border-radius: 22px;
+
+            box-shadow: 0 25px 70px rgba(0, 0, 0, 0.30);
+
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            text-align: center;
+            color: #12345b;
+            margin-bottom: 14px;
+            font-size: 32px;
+        }
+
+        h1 span {
+            color: #08aeb0;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            margin-bottom: 35px;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 23px;
+        }
+
+        label {
+            display: block;
+            color: #183657;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 15px;
+        }
+
+        input[type="email"],
+        input[type="password"] {
+            width: 100%;
+            padding: 16px;
+
+            border: 1px solid #d5e0eb;
+            border-radius: 10px;
+
+            outline: none;
+            font-size: 15px;
+
+            background: #f8fafc;
+            transition: 0.3s;
+        }
+
+        input:focus {
+            border-color: #08b9b7;
+            background: white;
+            box-shadow: 0 0 0 3px rgba(8, 185, 183, 0.12);
+        }
+
+        /* Remember Me and Forgot Password */
+
+        .login-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+            margin-top: -5px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            color: #526579;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .remember-me input {
+            width: 15px;
+            height: 15px;
+            accent-color: #08aeb0;
+            cursor: pointer;
+        }
+
+        .remember-me label {
+            display: inline;
+            margin: 0;
+            font-weight: 500;
+            font-size: 13px;
+            cursor: pointer;
+        }
+
+        .forgot-password {
+            color: #078e9e;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .forgot-password:hover {
+            text-decoration: underline;
+        }
+
+        button {
+            width: 100%;
+            padding: 16px;
+            margin-top: 10px;
+
+            border: none;
+            border-radius: 10px;
+
+            background: linear-gradient(100deg, #087e99, #08bdb5);
+
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(8, 174, 176, 0.3);
+        }
+
+        .message {
+            text-align: center;
+            margin-bottom: 18px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .success {
+            color: #13804b;
+        }
+
+        .error {
+            color: #d93025;
+        }
+
+        .bottom-text {
+            text-align: center;
+            margin-top: 30px;
+            color: #718096;
+            font-size: 15px;
+        }
+
+        a {
+            color: #078e9e;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 600px) {
+
+            body {
+                justify-content: center;
+                padding: 25px 15px;
+                background-position: center;
+            }
+
+            .login-card {
+                max-width: 450px;
+                padding: 40px 25px;
+            }
+
+            h1 {
+                font-size: 27px;
+            }
+
+            .subtitle {
+                font-size: 14px;
+            }
+
+            .login-options {
+                font-size: 12px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="login-card">
+
+    <h1>English <span>Academy</span></h1>
+
+    <p class="subtitle">
+        Welcome back! Continue your learning journey.
+    </p>
+
+    <p class="message success" th:if="${param.registered}">
+        Registration successful! Please wait for account approval.
+    </p>
+
+    <p class="message error" th:if="${param.error}">
+        Invalid email or password, or your account is not active.
+    </p>
+
+    <p class="message success" th:if="${param.logout}">
+        You have successfully logged out.
+    </p>
+
+    <form th:action="@{/login}" method="post">
+
+        <div class="form-group">
+
+            <label>Email Address</label>
+
+            <input type="email"
+                   name="username"
+                   placeholder="Enter your email"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label>Password</label>
+
+            <input type="password"
+                   name="password"
+                   placeholder="Enter your password"
+                   required>
+
+        </div>
+
+        <div class="login-options">
+
+            <div class="remember-me">
+                <input type="checkbox"
+                       id="remember-me"
+                       name="remember-me">
+
+                <label for="remember-me">Remember me</label>
+            </div>
+
+            <a th:href="@{/forgot-password}"
+               class="forgot-password">
+                Forgot your password?
+            </a>
+
+        </div>
+
+        <button type="submit">
+            Sign In →
+        </button>
+
+    </form>
+
+    <p class="bottom-text">
+        Don't have an account?
+        <a th:href="@{/register}">Create Account</a>
+    </p>
+
+</div>
+
+</body>
+</html>
